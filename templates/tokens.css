@@ -1,0 +1,253 @@
+/* Base tokens & dark glassmorphism surfaces (adapt variables for light/brand themes). */
+body {
+  --accent: var(--mantine-color-accent-5);
+  --muted: var(--mantine-color-dark-2);
+  --panel: #252538;
+  --edge: rgba(205, 214, 244, 0.085);
+  --base: var(--mantine-color-dark-7);
+  --mantle: var(--mantine-color-dark-8);
+  background:
+    radial-gradient(
+      ellipse 65% 560px at 15% 0,
+      color-mix(in srgb, var(--accent) 6%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 60% 520px at right top,
+      color-mix(in srgb, var(--mantine-color-blue-5) 4%, transparent),
+      transparent
+    ),
+    var(--base);
+  color: var(--mantine-color-dark-0);
+  font-variant-numeric: tabular-nums;
+}
+
+html {
+  scroll-padding-top: 200px;
+  scroll-padding-bottom: 96px;
+}
+
+/* Consistent content width & natural-height card grids */
+.page-width {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 56px);
+}
+
+.card-grid {
+  align-items: start;
+}
+.card-grid:empty {
+  display: none;
+}
+.card-grid > .mantine-Paper-root {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Frosted glass ONLY on fixed chrome (never on scrolling cards) */
+.page-heading {
+  position: sticky;
+  top: var(--header-size, 68px);
+  z-index: 4;
+  margin-bottom: 16px;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    backdrop-filter 150ms;
+}
+[data-stuck="true"] .page-heading {
+  border-bottom-color: var(--edge);
+}
+.app-header,
+[data-stuck="true"] .page-heading,
+.action-bar {
+  background: color-mix(in srgb, var(--base) 82%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+/* Sticky bottom dirty ActionBar */
+#policy-actions:not(:empty) {
+  position: sticky;
+  bottom: 12px;
+  z-index: 3;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.action-bar {
+  border: 1px solid var(--edge);
+  box-shadow: var(--mantine-shadow-lg);
+  border-radius: var(--mantine-radius-md);
+  padding: 12px 16px;
+}
+
+/* Unified surface material for cards & overlays */
+body
+  :is(
+    .mantine-Paper-root,
+    .mantine-Notification-root,
+    .mantine-Menu-dropdown,
+    .mantine-Select-dropdown,
+    .mantine-Modal-content,
+    .mantine-Drawer-content
+  ) {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px #ffffff0a,
+    0 6px 18px #11111b29;
+}
+body
+  :is(
+    .mantine-Menu-dropdown,
+    .mantine-Select-dropdown,
+    .mantine-Notification-root
+  ) {
+  border-radius: 10px;
+}
+.mantine-Modal-header,
+.mantine-Drawer-header {
+  background: var(--panel);
+}
+.mantine-Modal-header {
+  border-bottom: 1px solid var(--edge);
+}
+.mantine-Modal-header + .mantine-Modal-body {
+  padding-top: 16px;
+}
+.mantine-Modal-title {
+  font-weight: 650;
+  font-size: 1.1rem;
+}
+
+/* Recessed inputs & soft focus ring */
+body .mantine-Input-input {
+  background: #191925;
+  box-shadow: inset 0 1px 3px #11111b33;
+}
+body .mantine-Input-input:focus-within:not([data-error]) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.mantine-Select-option[data-checked] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+.mantine-Alert-message {
+  color: var(--alert-color);
+}
+
+/* Transparent low-contrast disabled subtle buttons (no gray box) */
+.mantine-Button-root[data-variant="subtle"]:is(:disabled, [data-disabled]) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--mantine-color-dimmed);
+}
+
+/* Wrapping badges without clipping */
+.mantine-Badge-root {
+  height: auto;
+  min-height: var(--badge-height);
+  max-width: 100%;
+}
+.mantine-Badge-label {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+/* Semantic heading icon capsule */
+.icon-capsule {
+  color: var(--accent);
+  background: color-mix(in srgb, currentColor 13%, transparent);
+  width: 26px;
+  height: 26px;
+  flex: none;
+  padding: 4px;
+  border-radius: 9px;
+}
+
+/* Top-anchored internally scrolling modal for dynamic-height forms */
+.stable-modal {
+  display: flex;
+  flex-direction: column;
+  max-height: 80dvh;
+  overflow: hidden;
+}
+.anchored-modal {
+  --top-offset: 10vh;
+}
+.stable-modal .mantine-Modal-header {
+  flex-shrink: 0;
+}
+.stable-modal .mantine-Modal-body {
+  overflow: auto;
+}
+@media (max-width: 600px) {
+  .anchored-modal {
+    --top-offset: 4vh;
+  }
+  .stable-modal {
+    max-height: 92dvh;
+  }
+}
+
+/* Toast container that clears sticky bottom ActionBar */
+.notice {
+  position: fixed;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  pointer-events: none;
+  z-index: 300;
+}
+body:has(#policy-actions:not(:empty)) .notice {
+  bottom: calc(104px + env(safe-area-inset-bottom));
+}
+@media (max-width: 600px) {
+  .notice {
+    width: calc(100vw - 32px);
+    right: 16px;
+  }
+}
+
+/* Dirty indicator dot for nav items and tabs */
+[data-dirty="true"]::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-left: 6px;
+}
+
+/* Disable text selection on interactive chrome only; keep data copyable */
+:is(
+    .app-header,
+    nav,
+    .mantine-Tabs-list,
+    button,
+    .mantine-Button-root,
+    .mantine-Switch-root,
+    [role="menuitem"],
+    svg,
+    img
+  ) {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

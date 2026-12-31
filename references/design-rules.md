@@ -1,0 +1,77 @@
+# Mantine Console Design Rules
+
+Domain-neutral UI/UX specification for Mantine-based web consoles, dashboards, and management interfaces. Project-specific navigation, branding, and business rules belong in each project's own `docs/design.md`.
+
+## 1. Layout & Navigation
+
+- **Responsive shell**: Use Mantine `AppShell` (or equivalent CSS Grid shell), `NavLink`, `Tabs`, `Drawer`, and `Paper`.
+  - Desktop: fixed left sidebar (~220 px), sticky top header, and main content area on the right (page title + primary action, optional top `Tabs`, content).
+  - Mobile: collapse sidebar into a `Drawer` showing the exact same navigation order; close on selection and return focus to the menu button on cancel. Preserve focus, drafts, and scroll position on resize.
+- **Content width & spacing**: Keep a consistent max content width (e.g. `1180px`) across pages to prevent horizontal jumping on route change. Use standard spacing steps (`4, 8, 12, 16, 24 px`), `sm` control size, and `md` radius.
+- **Sidebar grouping**: Avoid heavy group headings and decorative dividers when a small number of top-level items can be naturally separated into 2–3 clusters using vertical whitespace (`12–16 px`). Nav items: `40 px` height, `14 px` text, `20 px` linear icons (`stroke={1.75}`).
+- **Sticky page chrome**: Pin the page title row (with refresh and at most one module-level switch/action) and sub-tabs beneath the top header. Keep background and bottom border transparent at scroll top, and transition to frosted glass + hairline border when stuck (using `IntersectionObserver` + `data-stuck="true"`).
+- **Tabs & routing**: Use underline `Tabs` with a 2 px sliding indicator and subtle content fade-in. Omit tabs when there is only one section or complementary panels that must be seen together. Persist page and tab in the URL; guard unsaved drafts before leaving.
+- **No third-level navigation**: Create, edit, password change, and deployment flows use single-layer modals—never nested modals or deep sub-routes.
+
+## 2. Page & Component Patterns
+
+- **Overview / Dashboard**: Put primary values first and secondary details underneath. Use compact cards and progress bars for capacity/usage. Hide empty optional sections rather than showing blank shells.
+- **Resource lists & 3-section cards**:
+  - For tabbed resource pages, place the "Create" button at the top-right of the tab content area; keep only module-level switch/refresh in the page header.
+  - Multi-card lists and complementary 2-card settings pages use a 2-column grid on desktop (`cols={{ base: 1, lg: 2 }}`, `spacing="md"`, `align-items: start`) and 1 column on narrow screens. Full-width tables and logs remain single-column.
+  - Standard 3-section `Paper` card: (1) top row with title + key status/metric, (2) middle section with semantic `Badge`s / progress / concise metadata, (3) footer bar with destructive action on the left and normal/primary actions on the right (omit footer if empty).
+- **Global policy / settings forms**:
+  - Display directly on the page in balanced semantic cards (avoid single-row fragmented cards or dumping unrelated domains into one card).
+  - Use 2-column `SimpleGrid` for paired short fields (`cols={{ base: 1, sm: 2 }}`); keep wide control groups (e.g. 7-day weekday `Chip`s) stacked vertically inside a 2-column card.
+  - Disable dependent fields when their parent switch is off while preserving their values.
+  - When dirty, show a sticky bottom floating `ActionBar` ("Unsaved changes", `Reset`, `Apply`). `Reset` needs no confirmation; `Apply` commits directly. Track non-sensitive cross-page drafts in memory and mark dirty nav/tabs with a subtle dot (never persist passwords or secrets across tabs).
+- **Preset + custom numeric inputs**:
+  - For duration, percentage, or capacity fields with common presets, render a `Select` (`checkIconPosition="right"`) by default.
+  - Selecting "Custom" (or loading a non-preset value) swaps in place to `<NumberInput hideControls />` with the unit and a dropdown trigger button in `rightSection` to switch back (using `defaultDropdownOpened`). Suppress validation errors while disabled.
+- **Blocked states**: Group blockers by type with semantic `Badge`s for affected objects/paths. When resolvable inside the UI, provide a bordered or tinted jump button with a right arrow icon (never `variant="subtle"`). When unresolvable, state the exact scope/reason directly. Never hide blocker info behind hover-only tooltips.
+
+## 3. Feedback, Modals & Stability
+
+- **Toasts (`Notification` + `Transition`)**: Fixed bottom-right (`320px` desktop, `16px` side margins on mobile), automatically shifted up when a sticky bottom `ActionBar` is visible. Short messages stay 3 s, long messages 5 s. Slide in 16 px + fade (200 ms), slide out 16 px + fade (160 ms); update in place on rapid actions.
+- **Modals**:
+  - Size by content: `sm` / `md` / `lg`. Title left, close button right on the same row; never repeat the title in the body; footer buttons aligned right.
+  - Fixed-height short confirmations stay vertically centered. Dynamic-height forms and blocker dialogs anchor near the top (`10vh` desktop / `4vh` mobile) with `max-height: 80dvh` (`92dvh` mobile) and internal body scroll only.
+  - Keep rendered content and position stable during the exit transition (`onExitTransitionEnd` cleanup) to prevent empty-shell flashes.
+  - Destructive confirmations default-focus the safe non-destructive button ("Back" or "Cancel").
+
+## 4. Hierarchy, Copy & Button Semantics
+
+- **Status-driven guidance**: Highlight only the single clear next prerequisite step; return to calm styling once completed. Observe three restraint boundaries:
+  1. Never highlight optional preferences (only missing prerequisites).
+  2. When multiple peer cards are independently actionable, use `light` instead of filling the screen with `filled`.
+  3. Destructive entry points max out at `light` + `color="red"`; reserve `filled` red strictly for the final confirmation button.
+- **Four-tier button variants**:
+  - `filled` (primary): page/modal primary action or required next step.
+  - `light` (primary): multi-card gentle CTA.
+  - `light` + `color="red"`: destructive entry button.
+  - `subtle` + linear icon: secondary/inspect/low-frequency actions (transparent without background box when disabled).
+- **Concise copy**: Nouns for titles, verbs for actions, units with values (`42 °C`, `30 min`). Use consistent verbs across button label, confirmation button, `aria-label`, and success toast (never call "unlink/unshare" "delete data"). Omit redundant subtitles, permanent tutorial banners, and decorative badges.
+
+## 5. Motion & Performance
+
+| Interaction | Behavior | Target Duration |
+| --- | --- | --- |
+| Hover, focus, press | Background & border transition | 80–120 ms |
+| Switch, checkbox, tab switch | Thumb / indicator movement | 120–160 ms |
+| Modal | Subtle rise/scale + fade | Enter 180 ms, exit 130 ms |
+| Menu, drawer, section expand | Fade + short slide | 160–220 ms |
+| Data refresh, progress | Smooth bar / value update | 120–200 ms |
+
+- Input, focus, and clicks respond immediately; rapid transitions interrupt smoothly without queueing.
+- Prefer `transform` and `opacity`. Stop animations when finished or hidden; never run idle animation loops.
+- Respect `prefers-reduced-motion: reduce` globally while keeping text, focus, progress, and final state intact.
+- Apply `backdrop-filter: blur(...)` only to fixed chrome (header, sticky title, bottom bar), never to scrolling cards.
+
+## 6. Alignment, Keyboard & State Acceptance
+
+- **Alignment**: Align titles, labels, headers, and inputs along shared column baselines; right-align numeric table columns; align icons to the first line of their heading. Disable text selection (`user-select: none`) on interactive chrome (headers, nav, tabs, buttons, switches, menus) while keeping selectable data (IDs, paths, IPs, logs, errors) copyable.
+- **Keyboard & a11y**: Full Tab/Shift+Tab order, focus trapping in modals, `Esc` to dismiss without losing focus origin, `Enter`/`Space` parity with mouse clicks, hover tooltips mirrored for keyboard focus, and non-color indicators for every status.
+- **State checklist**:
+  - **Loading & empty**: Show explicit loading indicator on initial fetch, clear empty state (with prerequisite CTA if applicable), and `—` for missing values.
+  - **Editing & saving**: Disable submit when clean or invalid; place errors next to fields; show loading state to prevent double submits; clear draft on success and preserve input on failure.
+  - **Offline & conflict**: Mark stale data and disable writes while offline; detect concurrent updates on save and let the user reload or keep their draft.
