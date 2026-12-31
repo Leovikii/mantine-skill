@@ -1,26 +1,29 @@
 # mantine-skill
 
-A reusable AI Agent Skill for designing, implementing, and reviewing **Mantine** web consoles, dashboards, and admin UIs.
+`v0.1.0-dev.1`
 
-It pairs a concise design specification with battle-tested Mantine theme/CSS/component templates and a browser visual self-check workflow—so agents stop improvising inconsistent layouts, colors, and modal behaviors from prose alone.
+面向 **Mantine** 项目的 AI Agent Skill，用于规范新界面设计实现与现有项目 UI 审计优化。适用于基于 `@mantine/core` 的 WebUI 及桌面 WebView GUI（Electron / Tauri / Wails 等）；非 Mantine 项目触发时会自动提示不支持。
 
-## Structure
+## 能力
+
+- **设计 / 开发**：先查官方 `llms.txt` → 列结构 → 复用已验证的主题/样式/组件骨架 → 宽窄屏视觉自检。
+- **项目审计**：只读扫描现有 Mantine 项目的主题、样式、交互与渲染问题，输出按优先级排序的优化方案。
+
+## 目录
 
 ```text
 mantine-skill/
-├── SKILL.md                      # Main skill entry: workflow, hard rules, anti-patterns, self-check
+├── SKILL.md                      # 入口：前置校验、双模式流程、硬规则与反模式
 ├── references/
-│   ├── design-rules.md           # Full layout, interaction, hierarchy, motion, and a11y rules
-│   └── theme-catppuccin.md       # Optional dark glassmorphism theme (Catppuccin Mocha)
+│   ├── design-rules.md           # 布局、交互、按钮语义、动效与无障碍规范
+│   └── theme-catppuccin.md       # 可选暗色磨砂主题参考（可自由换色）
 └── templates/
-    ├── theme.ts                  # Mantine createTheme starter + soft light variant resolver
-    ├── tokens.css                # Surface materials, sticky frosted chrome, modal/a11y base CSS
-    └── patterns.tsx              # Reusable AppModal, CardGrid, ActionBar, PresetNumber, states
+    ├── theme.ts                  # Mantine 主题与柔和 light 变体解析器
+    ├── tokens.css                # 表面材质、吸顶磨砂、弹窗与减少动效样式
+    └── patterns.tsx              # AppModal / CardGrid / CardFooter / ActionBar / PresetNumber
 ```
 
-## Installation (Global Skill)
-
-Link this repository into your global Antigravity skills directory so it auto-activates on any Mantine project without polluting non-frontend workspaces.
+## 安装（全局 Skill）
 
 **Windows (PowerShell):**
 ```powershell
@@ -34,9 +37,10 @@ mkdir -p ~/.gemini/config/skills
 ln -s /path/to/mantine-skill ~/.gemini/config/skills/mantine-skill
 ```
 
-## Usage in Projects
+在具体项目的 `AGENTS.md` 中只需补一句：前端 UI 遵循全局 `mantine-skill`，仅在本项目 `docs/design.md` 记录业务导航、品牌色与例外项。
 
-1. **Automatic**: When working in any Mantine project (creating pages, styling, building forms/modals, or reviewing UI), the agent loads `mantine-skill` on demand.
-2. **Project-level override**: In each project's `AGENTS.md`, add one line such as:
-   > Frontend UI follows the global `mantine-skill` guideline; only project-specific navigation, branding, and domain exceptions belong in `docs/design.md`.
-3. **Continuous improvement**: Whenever a manual UI review catches a recurring layout or styling bug, fold it back into `SKILL.md` (anti-patterns) or `templates/` so future projects inherit the fix.
+## 版本规则
+
+采用语义化版本 `MAJOR.MINOR.PATCH[-dev.N]`：
+- 当前版本：**`0.1.0-dev.1`**（`0.1.0` 首个开发版）
+- 开发迭代递增 `-dev.N`，稳定后发布 `0.1.0`

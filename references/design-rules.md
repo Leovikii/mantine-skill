@@ -1,16 +1,16 @@
-# Mantine Console Design Rules
+# Mantine UI Design Rules
 
-Domain-neutral UI/UX specification for Mantine-based web consoles, dashboards, and management interfaces. Project-specific navigation, branding, and business rules belong in each project's own `docs/design.md`.
+Domain-neutral UI/UX specification for Mantine-based WebUIs and desktop/WebView GUIs (Electron, Tauri, Wails). Project-specific navigation, branding, and business rules belong in each project's own `docs/design.md`.
 
 ## 1. Layout & Navigation
 
 - **Responsive shell**: Use Mantine `AppShell` (or equivalent CSS Grid shell), `NavLink`, `Tabs`, `Drawer`, and `Paper`.
-  - Desktop: fixed left sidebar (~220 px), sticky top header, and main content area on the right (page title + primary action, optional top `Tabs`, content).
-  - Mobile: collapse sidebar into a `Drawer` showing the exact same navigation order; close on selection and return focus to the menu button on cancel. Preserve focus, drafts, and scroll position on resize.
+  - Desktop: fixed left sidebar (~220 px), sticky top header, and main content area on the right (page title + primary action, optional top `Tabs`, content). In desktop GUIs with custom title bars, keep top-bar clearance for window controls.
+  - Mobile / narrow window: collapse sidebar into a `Drawer` showing the exact same navigation order; close on selection and return focus to the menu button on cancel. Preserve focus, drafts, and scroll position on resize.
 - **Content width & spacing**: Keep a consistent max content width (e.g. `1180px`) across pages to prevent horizontal jumping on route change. Use standard spacing steps (`4, 8, 12, 16, 24 px`), `sm` control size, and `md` radius.
 - **Sidebar grouping**: Avoid heavy group headings and decorative dividers when a small number of top-level items can be naturally separated into 2–3 clusters using vertical whitespace (`12–16 px`). Nav items: `40 px` height, `14 px` text, `20 px` linear icons (`stroke={1.75}`).
 - **Sticky page chrome**: Pin the page title row (with refresh and at most one module-level switch/action) and sub-tabs beneath the top header. Keep background and bottom border transparent at scroll top, and transition to frosted glass + hairline border when stuck (using `IntersectionObserver` + `data-stuck="true"`).
-- **Tabs & routing**: Use underline `Tabs` with a 2 px sliding indicator and subtle content fade-in. Omit tabs when there is only one section or complementary panels that must be seen together. Persist page and tab in the URL; guard unsaved drafts before leaving.
+- **Tabs & routing**: Use underline `Tabs` with a 2 px sliding indicator and subtle content fade-in. Omit tabs when there is only one section or complementary panels that must be seen together. Persist page and tab in the URL when running in a browser (optional in desktop GUIs without an address bar); guard unsaved drafts before leaving.
 - **No third-level navigation**: Create, edit, password change, and deployment flows use single-layer modals—never nested modals or deep sub-routes.
 
 ## 2. Page & Component Patterns

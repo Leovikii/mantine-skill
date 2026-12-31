@@ -1,15 +1,22 @@
 ---
 name: mantine-skill
+version: 0.1.0-dev.1
 description: >-
-  Design, implement, and review Mantine web consoles, dashboards, settings pages,
-  and admin UIs with consistent layout, interaction patterns, theme tokens, and
-  browser visual verification. Use whenever building or modifying Mantine React
-  components, themes, modals, forms, or conducting UI/UX reviews.
+  Design, implement, and audit Mantine-based UIs (WebUI and desktop/WebView GUIs
+  such as Electron, Tauri, or Wails) with consistent layout, interaction patterns,
+  theme tokens, and browser visual verification. Use whenever creating, modifying,
+  or reviewing Mantine React interfaces.
 ---
 
-# Mantine Console Design & Implementation Skill
+# Mantine UI Skill (`0.1.0-dev.1`)
 
-Use this skill to keep Mantine frontends visually consistent, accessible, and free of recurring layout or styling bugs.
+Design, build, and audit Mantine consoles, dashboards, settings panels, and desktop/WebView GUIs with consistent layout, tokens, and visual verification.
+
+## Preflight Scope Check
+
+1. **Require Mantine**: Check `package.json` for `@mantine/core` (unless the user is explicitly scaffolding a new Mantine project or migrating to Mantine).
+2. **Unsupported stacks**: If the repo uses another UI library (e.g., Ant Design, MUI, shadcn/ui, Chakra, Element Plus) and is not migrating to Mantine, **stop and tell the user `mantine-skill` does not support that stack**. Only discuss framework-agnostic UX principles if the user explicitly asks.
+3. **Target environments**: Applies to both browser **WebUIs** and **Mantine desktop/WebView GUIs** (Electron, Tauri, Wails). For desktop GUIs without a browser address bar, skip URL-tab sync and keep top-bar clearance for native window controls.
 
 ## Reference & Template Map
 
@@ -20,7 +27,7 @@ Load only what the current task needs:
 - Base surface, sticky chrome, modal, and reduced-motion CSS: [tokens.css](./templates/tokens.css)
 - Verified composite component skeletons (`AppModal`, `CardGrid`, `ActionBar`, `PresetNumber`, states): [patterns.tsx](./templates/patterns.tsx)
 
-## Workflow
+## Mode 1: Design & Build
 
 1. **Check official Mantine docs first**
    - Read `https://mantine.dev/llms.txt`, then open only the specific component or hook doc you need (`llms-full.txt` only if still unclear).
@@ -28,7 +35,7 @@ Load only what the current task needs:
    - Prefer official Mantine components, hooks, and `createTheme` `defaultProps` over custom wrappers or ad-hoc CSS.
 
 2. **Outline structure before coding new pages or major refactors**
-   - Before writing a full page, briefly state (5–8 lines): page sections, responsive grid columns, which standard patterns are reused, and each action button's semantic variant tier.
+   - Briefly state (5–8 lines): page sections, responsive grid columns, reused standard patterns, and each action button's semantic variant tier.
    - Check the project's own `docs/design.md` (if present) for brand colors, navigation, and domain overrides.
 
 3. **Build from verified tokens & skeletons**
@@ -37,9 +44,18 @@ Load only what the current task needs:
 
 4. **Run visual & static self-check before handoff**
    - Run the project's typecheck and build (e.g., `tsc --noEmit && vite build`).
-   - Open the rendered app in a browser and inspect both **desktop (~1280px)** and **mobile (~390px)** viewports.
+   - Open the rendered UI in a browser/WebView and inspect both **desktop (~1280px)** and **narrow (~390px)** viewports.
    - Verify interactive states: modal open/close (no empty-shell flash or height jump), disabled controls, validation errors, sticky headers/tabs on scroll, and zero console errors.
    - Fix obvious alignment, wrapping, contrast, or overflow issues before asking the user to review.
+
+## Mode 2: Audit Existing Project
+
+Use when asked to review, audit, or propose UI improvements for an existing Mantine project (read-only unless the user asks to apply fixes):
+
+1. **Inspect codebase**: Read `package.json` (`@mantine/core` version), theme/CSS setup, shared UI components, and target pages.
+2. **Check live rendering** (when a dev server is available): Inspect desktop and narrow viewports plus key modal/form/disabled states.
+3. **Evaluate against rules**: Flag hardcoded colors, equal-height card hacks, nested or jumping modals, broken button semantic tiers, missing empty/loading/error states, alignment/overflow glitches, and a11y/reduced-motion gaps.
+4. **Deliver a ranked optimization plan**: Group findings by priority (`P0` broken/a11y/layout bugs → `P1` consistency & interaction → `P2` polish), citing exact file paths and concrete Mantine-native fixes.
 
 ## Hard Rules & Anti-Patterns
 
