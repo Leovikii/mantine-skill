@@ -66,7 +66,7 @@ export function AppModal(
 /** Natural-height responsive 2-column card grid (pairs with `.card-grid` in tokens.css). */
 export function CardGrid({ children }: { children: ReactNode }) {
   return (
-    <SimpleGrid className="card-grid" cols={{ base: 1, lg: 2 }} spacing="md">
+    <SimpleGrid type="container" className="card-grid" cols={{ base: 1, "48em": 2 }}>
       {children}
     </SimpleGrid>
   );

@@ -14,7 +14,17 @@ function statusColor(
   return [a, b, color, d, e, color, g, h, i, j];
 }
 
-// Swap `primaryColor` and the `accent` tuple below to match your project's brand.
+const accents = {
+  mauve: [
+    "#f6f0ff", "#eee3fe", "#e6d5fc", "#ddc6fb", "#d4b6f9",
+    "#cba6f7", "#b890e9", "#a479d7", "#8e60bf", "#7748a6",
+  ],
+  pink: [
+    "#fff1fa", "#fce7f6", "#fbdff3", "#fad6ef", "#f7cbea",
+    "#f5c2e7", "#ecaddc", "#df94cc", "#c574af", "#ac5294",
+  ],
+} satisfies Record<string, MantineColorsTuple>;
+
 export const theme = createTheme({
   fontFamily: 'Inter, "Segoe UI", system-ui, sans-serif',
   primaryColor: "accent",
@@ -113,17 +123,6 @@ export const theme = createTheme({
       "#181825",
       "#11111b",
     ],
-    accent: [
-      "#fff1fa",
-      "#fce7f6",
-      "#fbdff3",
-      "#fad6ef",
-      "#f7cbea",
-      "#f5c2e7",
-      "#ecaddc",
-      "#df94cc",
-      "#c574af",
-      "#ac5294",
-    ],
+    accent: accents.mauve,
   },
 });
