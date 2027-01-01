@@ -15,16 +15,17 @@ Domain-neutral UI/UX specification for Mantine-based WebUIs and desktop/WebView 
 
 ## 2. Page & Component Patterns
 
-- **Overview / Dashboard**: Put primary values first and secondary details underneath. Use compact cards and progress bars for capacity/usage. Hide empty optional sections rather than showing blank shells.
+- **Overview / Dashboard**: Put primary values first and secondary details underneath. Wrap distinct quick-launch or sub-card groups inside a full-width `Paper` container card (title left, jump action right, recessed inner tiles) so they never visually blend into adjacent unheaded cards. Keep all multi-column detail grids at `align-items: start` so sparse cards do not stretch into empty voids. For capacity/progress rows inside summary cards, stack `[Label/Link ←→ Usage]` above a full-width `<Progress />` bar. Hide empty optional sections rather than showing blank shells.
 - **Resource lists & 3-section cards**:
-  - For tabbed resource pages, place the "Create" button at the top-right of the tab content area; keep only module-level switch/refresh in the page header.
+  - For tabbed resource pages, place the "Create" button at the top-right of the tab content area; keep only module-level switch/refresh in the page header. If a service switch applies to only one tab, render it as a top row card inside that tab rather than in the page-level header.
   - Multi-card lists and complementary 2-card settings pages use a 2-column grid on desktop (`cols={{ base: 1, lg: 2 }}`, `spacing="md"`, `align-items: start`) and 1 column on narrow screens. Full-width tables and logs remain single-column.
   - Standard 3-section `Paper` card: (1) top row with title + key status/metric, (2) middle section with semantic `Badge`s / progress / concise metadata, (3) footer bar with destructive action on the left and normal/primary actions on the right (omit footer if empty).
 - **Global policy / settings forms**:
-  - Display directly on the page in balanced semantic cards (avoid single-row fragmented cards or dumping unrelated domains into one card).
+  - Display directly on the page in balanced semantic cards (avoid single-row fragmented cards, dumping unrelated domains into one card, or dedicating a whole tab to 1–2 toggles). When merging sparse related sections, use an asymmetric 2-column layout (primary card left, vertical `<Stack>` of compact cards right) sharing **one** unified bottom `ActionBar`.
   - Use 2-column `SimpleGrid` for paired short fields (`cols={{ base: 1, sm: 2 }}`); keep wide control groups (e.g. 7-day weekday `Chip`s) stacked vertically inside a 2-column card.
   - Disable dependent fields when their parent switch is off while preserving their values.
   - When dirty, show a sticky bottom floating `ActionBar` ("Unsaved changes", `Reset`, `Apply`). `Reset` needs no confirmation; `Apply` commits directly. Track non-sensitive cross-page drafts in memory and mark dirty nav/tabs with a subtle dot (never persist passwords or secrets across tabs).
+- **Long technical lists**: Avoid `<details>` disclosure triangles. For variable-length technical lists (e.g., multiple IPv6 addresses or long package lists), collapse secondary entries behind an in-place text button with a rotating linear chevron (`aria-expanded`), always keeping the primary/first entry visible so rows never appear blank.
 - **Preset + custom numeric inputs**:
   - For duration, percentage, or capacity fields with common presets, render a `Select` (`checkIconPosition="right"`) by default.
   - Selecting "Custom" (or loading a non-preset value) swaps in place to `<NumberInput hideControls />` with the unit and a dropdown trigger button in `rightSection` to switch back (using `defaultDropdownOpened`). Suppress validation errors while disabled.
@@ -43,13 +44,13 @@ Domain-neutral UI/UX specification for Mantine-based WebUIs and desktop/WebView 
 
 - **Status-driven guidance**: Highlight only the single clear next prerequisite step; return to calm styling once completed. Observe three restraint boundaries:
   1. Never highlight optional preferences (only missing prerequisites).
-  2. When multiple peer cards are independently actionable, use `light` instead of filling the screen with `filled`.
-  3. Destructive entry points max out at `light` + `color="red"`; reserve `filled` red strictly for the final confirmation button.
+  2. Never put multiple `filled` buttons on peer cards or side-by-side in one toolbar; use `light` for entry CTAs and multi-card actions, and `default` for secondary actions.
+  3. Destructive entries inside cards/popovers use borderless `subtle` + `color="red"` (with soft red hover) so they do not overpower primary actions; reserve `filled` red strictly for the final confirmation button inside modals.
 - **Four-tier button variants**:
-  - `filled` (primary): page/modal primary action or required next step.
-  - `light` (primary): multi-card gentle CTA.
-  - `light` + `color="red"`: destructive entry button.
-  - `subtle` + linear icon: secondary/inspect/low-frequency actions (transparent without background box when disabled).
+  - `filled` (primary): final commits/confirmations (`Apply`, `Confirm`, `Move here`) or a single blocking prerequisite CTA.
+  - `light` (primary): page/section entry CTAs (`+ New ...`), multi-card primary actions (`Open`, `Deploy`), and active selection primary action.
+  - `default`: secondary toolbar actions (`Copy`, `New folder`, `Cancel`, `Reset`).
+  - `subtle` + linear icon: card/popover inline actions in three distinct states—neutral (`dark.1`, uncolored/gray) for routine actions, `color="accent"` (`accent.5`) for enabled/active stateful toggles, and `color="red"` for destructive entries. Disabled `subtle` buttons remain transparent without a background box.
 - **Concise copy**: Nouns for titles, verbs for actions, units with values (`42 °C`, `30 min`). Use consistent verbs across button label, confirmation button, `aria-label`, and success toast (never call "unlink/unshare" "delete data"). Omit redundant subtitles, permanent tutorial banners, and decorative badges.
 
 ## 5. Motion & Performance
@@ -66,6 +67,7 @@ Domain-neutral UI/UX specification for Mantine-based WebUIs and desktop/WebView 
 - Prefer `transform` and `opacity`. Stop animations when finished or hidden; never run idle animation loops.
 - Respect `prefers-reduced-motion: reduce` globally while keeping text, focus, progress, and final state intact.
 - Apply `backdrop-filter: blur(...)` only to fixed chrome (header, sticky title, bottom bar), never to scrolling cards.
+- **Bundle & CSS hygiene**: For production bundles, prefer importing `@mantine/core/styles/baseline.css`, `default-css-variables.css`, `global.css`, and only the component stylesheets actually used instead of the monolithic `@mantine/core/styles.css`, and `lazy()`-load heavy top-level pages. Verify with full-page screenshots that no transitive component style is missing.
 
 ## 6. Alignment, Keyboard & State Acceptance
 

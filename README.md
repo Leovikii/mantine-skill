@@ -1,6 +1,6 @@
 # mantine-skill
 
-`v0.1.0-dev.1`
+`v0.1.0-dev.2`
 
 An AI agent skill for designing, building, and auditing **Mantine** UIs. Supports `@mantine/core` WebUIs and desktop/WebView GUIs (Electron, Tauri, Wails); automatically reports unsupported stacks when a repository uses another UI library.
 
@@ -43,5 +43,5 @@ In a project's `AGENTS.md`, add one line: follow global `mantine-skill` for UI w
 ## Versioning
 
 SemVer `MAJOR.MINOR.PATCH[-dev.N]`:
-- Current: **`0.1.0-dev.1`** (first development build of `0.1.0`)
+- Current: **`0.1.0-dev.2`** (second development build of `0.1.0`)
 - Increment `-dev.N` during development; release `0.1.0` once stabilized.

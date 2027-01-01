@@ -1,6 +1,6 @@
 ---
 name: mantine-skill
-version: 0.1.0-dev.1
+version: 0.1.0-dev.2
 description: >-
   Design, implement, and audit Mantine-based UIs (WebUI and desktop/WebView GUIs
   such as Electron, Tauri, or Wails) with consistent layout, interaction patterns,
@@ -8,7 +8,7 @@ description: >-
   or reviewing Mantine React interfaces.
 ---
 
-# Mantine UI Skill (`0.1.0-dev.1`)
+# Mantine UI Skill (`0.1.0-dev.2`)
 
 Design, build, and audit Mantine consoles, dashboards, settings panels, and desktop/WebView GUIs with consistent layout, tokens, and visual verification.
 
@@ -60,19 +60,21 @@ Use when asked to review, audit, or propose UI improvements for an existing Mant
 ## Hard Rules & Anti-Patterns
 
 - **No hardcoded colors in pages**: Do not write raw hex/rgba color values inside page components. Use Mantine semantic colors or CSS variables from `theme.ts` / `tokens.css`.
-- **Natural-height card grids**: Multi-card `SimpleGrid` layouts must use `align-items: start` (`CardGrid`). Do not force equal row heights with spacers or per-page CSS hacks.
+- **Natural-height multi-column grids**: Every multi-column card or detail grid (`SimpleGrid`, CSS Grid) must use `align-items: start` (`CardGrid`). Do not force equal row heights or let a tall card stretch a sparse sibling into an empty void.
+- **Clear visual grouping**: Never float a bare section heading + loose cards right above unheaded cards with the same spacing. Wrap distinct tile groups inside a full-width `Paper` container card (title left, jump action right, recessed inner tiles) so top-level sections have clear boundaries.
+- **Tab-scoped controls & sparse tabs**: Never place a single-tab service switch in the module-level top header; render it as a top row card inside that tab. Avoid dedicating a whole tab to 1–2 toggles—merge related sparse panels into a balanced 2-column layout (e.g., main card left + stacked compact cards right) sharing one bottom `ActionBar`.
 - **Single-layer modals only**: Never nest modals. Use vertically centered modals for short fixed confirmations, and top-anchored (`10vh` desktop / `4vh` mobile) internally scrolling modals for dynamic-height forms. Preserve content during exit transition (`AppModal`).
 - **Four-tier button semantics**:
-  - `filled` (primary): page/modal primary action or a required prerequisite next step.
-  - `light` (primary): gentle CTA across multiple peer cards (never fill every card with `filled`).
-  - `light` + `color="red"`: destructive entry buttons (only the final confirmation button uses `filled` red).
-  - `subtle` + linear icon: secondary/view/low-frequency actions. Keep disabled `subtle` buttons transparent with dimmed text—never a harsh gray box.
+  - `filled` (primary): strictly for final commits/confirmations (`Apply`, `Confirm`, `Move here`) or a **single** blocking prerequisite CTA—never for page/section entry buttons (`+ New ...`) or repeated across peer cards, and never two `filled` buttons side-by-side.
+  - `light` (primary): entry CTAs (`+ New ...`), multi-card primary actions (`Open`, `Deploy`), and active selection primary action.
+  - `default`: secondary toolbar actions (`Copy`, `Cancel`, `Reset`, secondary `+ New ...`).
+  - `subtle` + linear icon (three states inside cards/popovers): neutral gray (`dark.1`) for routine actions (`Edit`, `Inspect`), explicit `color="accent"` for active/enabled stateful toggles, and `color="red"` (borderless red text + icon, soft red hover) for destructive card entries—reserve `filled` red strictly for the final modal confirmation button. Keep disabled `subtle` buttons transparent with dimmed text.
 - **Card footer placement**: Destructive action pinned **left** (isolated); normal and primary/most-frequent actions grouped **right** with the primary action rightmost. Omit the footer and divider when there are no actions.
 - **Status-driven guidance boundaries**: Highlight only missing prerequisites, never optional preferences. When empty or blocked due to a missing prerequisite, provide a clear bordered/tinted jump button with an arrow icon (never a borderless `subtle` text link).
-- **No unnecessary disclosure triangles**: Display concise key-value details directly instead of hiding them behind `<details>` triangles. Use an in-place toggle button with a rotating chevron only for genuinely long lists.
+- **No disclosure triangles**: Display concise key-value details directly instead of hiding them behind `<details>` triangles. Use an in-place text button with a rotating linear chevron (`aria-expanded`) only for genuinely long dynamic lists (e.g., multi-address or package lists), always keeping the primary/first item visible.
 - **Form & numeric stability**: Use `align-items: start` on multi-column form grids so field errors do not pull sibling columns out of alignment. Use `font-variant-numeric: tabular-nums` for live/statistical numbers. Keep `Select` `checkIconPosition="right"`.
 - **Copy & punctuation**: Never join UI labels with middle dots (`·`). Use separate columns, spacing, or a leading linear icon. Ranges use dashes (`–`), transitions use arrows (`→`).
-- **Motion & accessibility**: Honor `prefers-reduced-motion: reduce`. Never add backdrop blur to scrolling cards (fixed chrome only). Never poll or trigger backend calls just to animate. Every interactive control needs keyboard access, visible focus outline, and a readable accessible name; never convey status by color alone.
+- **Motion, bundle & accessibility**: Honor `prefers-reduced-motion: reduce`. Never add backdrop blur to scrolling cards (fixed chrome only). Never poll or trigger backend calls just to animate. For lean bundles, prefer per-component `@mantine/core/styles/*.css` imports over monolithic `styles.css` (verify visually that no dependent style is missing) and `lazy()`-load heavy top-level pages. Every interactive control needs keyboard access, visible focus outline, and a readable accessible name; never convey status by color alone.
 
 ## Feedback Loop
 
