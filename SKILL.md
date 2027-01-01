@@ -1,6 +1,6 @@
 ---
 name: mantine-skill
-version: 0.1.0-dev.2
+version: 0.1.0-dev.3
 description: >-
   Design, implement, and audit Mantine-based UIs (WebUI and desktop/WebView GUIs
   such as Electron, Tauri, or Wails) with consistent layout, interaction patterns,
@@ -8,7 +8,7 @@ description: >-
   or reviewing Mantine React interfaces.
 ---
 
-# Mantine UI Skill (`0.1.0-dev.2`)
+# Mantine UI Skill (`0.1.0-dev.3`)
 
 Design, build, and audit Mantine consoles, dashboards, settings panels, and desktop/WebView GUIs with consistent layout, tokens, and visual verification.
 
@@ -44,7 +44,8 @@ Load only what the current task needs:
 
 4. **Run visual & static self-check before handoff**
    - Run the project's typecheck and build (e.g., `tsc --noEmit && vite build`).
-   - Open the rendered UI in a browser/WebView and inspect both **desktop (~1280px)** and **narrow (~390px)** viewports.
+   - Open the rendered UI in a browser/WebView and inspect screenshots at both **desktop (~1280px)** and **mobile (375px)** viewports.
+   - Check mobile (375px) specifically for wrapping rhythm, column alignment, multi-button footer grids, touch spacing, and absence of floating gaps or 3-line staircase headers.
    - Verify interactive states: modal open/close (no empty-shell flash or height jump), disabled controls, validation errors, sticky headers/tabs on scroll, and zero console errors.
    - Fix obvious alignment, wrapping, contrast, or overflow issues before asking the user to review.
 
@@ -69,7 +70,7 @@ Use when asked to review, audit, or propose UI improvements for an existing Mant
   - `light` (primary): entry CTAs (`+ New ...`), multi-card primary actions (`Open`, `Deploy`), and active selection primary action.
   - `default`: secondary toolbar actions (`Copy`, `Cancel`, `Reset`, secondary `+ New ...`).
   - `subtle` + linear icon (three states inside cards/popovers): neutral gray (`dark.1`) for routine actions (`Edit`, `Inspect`), explicit `color="accent"` for active/enabled stateful toggles, and `color="red"` (borderless red text + icon, soft red hover) for destructive card entries—reserve `filled` red strictly for the final modal confirmation button. Keep disabled `subtle` buttons transparent with dimmed text.
-- **Card footer placement**: Destructive action pinned **left** (isolated); normal and primary/most-frequent actions grouped **right** with the primary action rightmost. Omit the footer and divider when there are no actions.
+- **Card footer placement & mobile grid**: On desktop, pin the destructive action **left** (isolated) and group normal/primary actions **right** with the primary action rightmost; omit empty footers. On narrow screens (`≤ 520px`), never let `margin-right: auto` + right-aligned flex wrap create ragged staircases or mid-row voids—switch multi-button footers to a symmetric **2-column grid** (`repeat(2, minmax(0, 1fr))`) and clear `margin-right: auto`. Keep card headers with title + subtitle + metric to at most **2 clean rows** on mobile (title row, then subtitle left + metric right).
 - **Status-driven guidance boundaries**: Highlight only missing prerequisites, never optional preferences. When empty or blocked due to a missing prerequisite, provide a clear bordered/tinted jump button with an arrow icon (never a borderless `subtle` text link).
 - **No disclosure triangles**: Display concise key-value details directly instead of hiding them behind `<details>` triangles. Use an in-place text button with a rotating linear chevron (`aria-expanded`) only for genuinely long dynamic lists (e.g., multi-address or package lists), always keeping the primary/first item visible.
 - **Form & numeric stability**: Use `align-items: start` on multi-column form grids so field errors do not pull sibling columns out of alignment. Use `font-variant-numeric: tabular-nums` for live/statistical numbers. Keep `Select` `checkIconPosition="right"`.

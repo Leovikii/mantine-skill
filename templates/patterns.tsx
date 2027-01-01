@@ -72,7 +72,10 @@ export function CardGrid({ children }: { children: ReactNode }) {
   );
 }
 
-/** Card footer enforcing destructive-left, normal/primary-right placement. */
+/**
+ * Card footer enforcing destructive-left, normal/primary-right on desktop
+ * and a symmetric 2-column grid on narrow screens (<= 520px, paired with `.card-foot` in tokens.css).
+ */
 export function CardFooter({
   destructive,
   actions,
@@ -82,17 +85,12 @@ export function CardFooter({
 }) {
   if (!destructive && !actions) return null;
   return (
-    <Group
-      justify="space-between"
-      mt="md"
-      pt="sm"
-      style={{ borderTop: "1px solid var(--edge)" }}
-    >
-      <div>{destructive}</div>
-      <Group gap="xs" ml="auto">
-        {actions}
-      </Group>
-    </Group>
+    <div className="card-foot">
+      {destructive && (
+        <span className="card-foot-destructive">{destructive}</span>
+      )}
+      {actions}
+    </div>
   );
 }
 

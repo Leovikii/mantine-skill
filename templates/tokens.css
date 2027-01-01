@@ -46,6 +46,34 @@ html {
   overflow-wrap: anywhere;
 }
 
+/* Card footer: destructive-left / actions-right on desktop, symmetric 2-column grid on mobile */
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--edge);
+}
+.card-foot-destructive {
+  margin-right: auto;
+}
+@media (max-width: 520px) {
+  .card-foot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card-foot-destructive {
+    margin-right: 0;
+  }
+  .card-foot .mantine-Button-root {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
 /* Frosted glass ONLY on fixed chrome (never on scrolling cards) */
 .page-heading {
   position: sticky;
