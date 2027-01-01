@@ -73,8 +73,9 @@ export function CardGrid({ children }: { children: ReactNode }) {
 }
 
 /**
- * Card footer enforcing destructive-left, normal/primary-right on desktop
- * and a symmetric 2-column grid on narrow screens (<= 520px, paired with `.card-foot` in tokens.css).
+ * Card footer enforcing destructive-left, routine/primary-right on wide screens
+ * and routine-top / isolated destructive-bottom-left on narrow screens via `wrap-reverse`
+ * (paired with `.card-foot` / `.card-foot-actions` in tokens.css).
  */
 export function CardFooter({
   destructive,
@@ -86,10 +87,8 @@ export function CardFooter({
   if (!destructive && !actions) return null;
   return (
     <div className="card-foot">
-      {destructive && (
-        <span className="card-foot-destructive">{destructive}</span>
-      )}
-      {actions}
+      {destructive}
+      {actions && <div className="card-foot-actions">{actions}</div>}
     </div>
   );
 }

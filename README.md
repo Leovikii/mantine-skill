@@ -1,6 +1,6 @@
 # mantine-skill
 
-![Version](https://img.shields.io/badge/version-0.1.0--dev.3-f5c2e7?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.1.0--dev.4-f5c2e7?style=flat-square)
 
 An AI agent skill for designing, building, and auditing **Mantine** UIs. Supports `@mantine/core` WebUIs and desktop/WebView GUIs (Electron, Tauri, Wails); automatically reports unsupported stacks when a repository uses another UI library.
 
@@ -43,5 +43,5 @@ In a project's `AGENTS.md`, add one line: follow global `mantine-skill` for UI w
 ## Versioning
 
 SemVer `MAJOR.MINOR.PATCH[-dev.N]`:
-- Current: **`0.1.0-dev.3`** (third development build of `0.1.0`)
+- Current: **`0.1.0-dev.4`** (fourth development build of `0.1.0`)
 - Increment `-dev.N` during development; release `0.1.0` once stabilized.
